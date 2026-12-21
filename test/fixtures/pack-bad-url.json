@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-pack",
+  "revision": "2026.12.1",
+  "minecraftVersion": "1.21.1",
+  "loader": "fabric",
+  "javaMajor": 21,
+  "client": {
+    "project": "verlise-client",
+    "version": "0.0.0",
+    "url": "https://github.com/verlise/client/releases/download/v0.0.0/verlise-client-1.21.1-fabric-0.0.0.jar",
+    "sha512": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "filename": "verlise-client-1.21.1-fabric-0.0.0.jar"
+  },
+  "mods": [
+    {
+      "slug": "sodium",
+      "projectId": "AANobbMI",
+      "versionId": "fixture-version",
+      "filename": "sodium.jar",
+      "url": "https://example.com/sodium.jar",
+      "sha512": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "optional": false
+    }
+  ]
+}

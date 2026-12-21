@@ -1,0 +1,14 @@
+{
+  "name": "verlise-profiles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/validate.test.mjs",
+    "build": "node scripts/assemble-pages.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

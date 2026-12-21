@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T10:47:43Z",
+  "entries": [
+    {
+      "minecraftVersion": "1.8.9",
+      "loader": "forge",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 8,
+      "note": "Legacy pack uses an empty mod list and the Verlise client JAR. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.12.2",
+      "loader": "forge",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 8,
+      "note": "Legacy pack uses an empty mod list and the Verlise client JAR. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.16.5",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 8,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.18.2",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 17,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.19.4",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 17,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.20.1",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 17,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.20.4",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 17,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.20.6",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 21,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.21.1",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 21,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "1.21.11",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 21,
+      "note": "Curated Modrinth files are pinned only after a compatible version exists. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "26.3",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 25,
+      "note": "Previous 26.x minor on the live Mojang release line. Pack publication stays blocked until a client release exists."
+    },
+    {
+      "minecraftVersion": "26.4.1",
+      "loader": "fabric",
+      "clientSupported": false,
+      "packId": null,
+      "javaMajor": 25,
+      "note": "Latest 26.x release on the live Mojang manifest. Pack publication stays blocked until a client release exists."
+    }
+  ]
+}

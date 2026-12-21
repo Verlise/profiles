@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verlise.github.io/profiles/schema/pack.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "revision", "minecraftVersion", "loader", "javaMajor", "client", "mods"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "revision": { "type": "string" },
+    "minecraftVersion": { "type": "string" },
+    "loader": { "enum": ["fabric", "forge", "neoforge", "legacy-fabric"] },
+    "loaderVersion": { "type": "string" },
+    "javaMajor": { "type": "integer" },
+    "jvmPresetId": { "type": "string" },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "version", "url", "sha512", "filename"],
+      "properties": {
+        "project": { "const": "verlise-client" },
+        "version": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://github.com/verlise/client/releases/download/" },
+        "sha512": { "type": "string", "pattern": "^[a-f0-9]{128}$" },
+        "filename": { "type": "string" }
+      }
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "projectId", "versionId", "filename", "url", "sha512", "optional"],
+        "properties": {
+          "slug": { "type": "string" },
+          "projectId": { "type": "string" },
+          "versionId": { "type": "string" },
+          "filename": { "type": "string" },
+          "url": { "type": "string", "pattern": "^https://cdn.modrinth.com/" },
+          "sha512": { "type": "string", "pattern": "^[a-f0-9]{128}$" },
+          "optional": { "type": "boolean" },
+          "enabledByDefault": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

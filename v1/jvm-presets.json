@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "commonFlags": [
+    "-Dfile.encoding=UTF-8",
+    "-Djava.net.preferIPv4Stack=false",
+    "-XX:+DisableExplicitGC"
+  ],
+  "windowsOnlyFlags": [
+    "-XX:+PerfDisableSharedMem"
+  ],
+  "selection": [
+    {
+      "javaMajor": 8,
+      "presetId": "java8-g1"
+    },
+    {
+      "javaMajor": 17,
+      "presetId": "java17-g1"
+    },
+    {
+      "javaMajor": 21,
+      "minTotalRamMb": 8192,
+      "require64Bit": true,
+      "presetId": "java21-zgc",
+      "otherwisePresetId": "java21-g1"
+    },
+    {
+      "javaMajor": 25,
+      "javaMajorMax": null,
+      "minTotalRamMb": 8192,
+      "require64Bit": true,
+      "presetId": "java25-zgc",
+      "otherwisePresetId": "java25-g1"
+    }
+  ],
+  "presets": {
+    "java8-g1": {
+      "javaMajor": 8,
+      "collector": "g1",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:+UnlockExperimentalVMOptions",
+        "-XX:MaxGCPauseMillis=50",
+        "-XX:G1NewSizePercent=20",
+        "-XX:G1ReservePercent=20",
+        "-XX:G1HeapRegionSize=16M",
+        "-XX:InitiatingHeapOccupancyPercent=20",
+        "-XX:G1MixedGCCountTarget=4",
+        "-XX:SurvivorRatio=32",
+        "-XX:MaxTenuringThreshold=1",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "java17-g1": {
+      "javaMajor": 17,
+      "collector": "g1",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:MaxGCPauseMillis=40",
+        "-XX:G1NewSizePercent=30",
+        "-XX:G1MaxNewSizePercent=40",
+        "-XX:G1HeapRegionSize=8M",
+        "-XX:G1ReservePercent=15",
+        "-XX:G1HeapWastePercent=5",
+        "-XX:G1MixedGCCountTarget=4",
+        "-XX:InitiatingHeapOccupancyPercent=15",
+        "-XX:G1MixedGCLiveThresholdPercent=90",
+        "-XX:G1RSetUpdatingPauseTimePercent=5",
+        "-XX:SurvivorRatio=32",
+        "-XX:+PerfDisableSharedMem",
+        "-XX:MaxTenuringThreshold=1",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+UseStringDeduplication",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "java21-zgc": {
+      "javaMajor": 21,
+      "collector": "zgc",
+      "flags": [
+        "-XX:+UseZGC",
+        "-XX:+ZGenerational",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "java21-g1": {
+      "javaMajor": 21,
+      "collector": "g1",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:MaxGCPauseMillis=40",
+        "-XX:G1NewSizePercent=30",
+        "-XX:G1MaxNewSizePercent=40",
+        "-XX:G1HeapRegionSize=8M",
+        "-XX:G1ReservePercent=15",
+        "-XX:G1HeapWastePercent=5",
+        "-XX:G1MixedGCCountTarget=4",
+        "-XX:InitiatingHeapOccupancyPercent=15",
+        "-XX:G1MixedGCLiveThresholdPercent=90",
+        "-XX:G1RSetUpdatingPauseTimePercent=5",
+        "-XX:SurvivorRatio=32",
+        "-XX:+PerfDisableSharedMem",
+        "-XX:MaxTenuringThreshold=1",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+UseStringDeduplication",
+        "-XX:+AlwaysPreTouch"
+      ],
+      "g1HeapRegionSizeWhenXmxAboveMb": 4096,
+      "g1HeapRegionSizeLarge": "16M"
+    },
+    "java25-zgc": {
+      "javaMajor": 25,
+      "collector": "zgc",
+      "flags": [
+        "-XX:+UseZGC",
+        "-XX:+AlwaysPreTouch"
+      ]
+    },
+    "java25-g1": {
+      "javaMajor": 25,
+      "collector": "g1",
+      "flags": [
+        "-XX:+UseG1GC",
+        "-XX:MaxGCPauseMillis=40",
+        "-XX:G1NewSizePercent=30",
+        "-XX:G1MaxNewSizePercent=40",
+        "-XX:G1HeapRegionSize=8M",
+        "-XX:G1ReservePercent=15",
+        "-XX:G1HeapWastePercent=5",
+        "-XX:G1MixedGCCountTarget=4",
+        "-XX:InitiatingHeapOccupancyPercent=15",
+        "-XX:G1MixedGCLiveThresholdPercent=90",
+        "-XX:G1RSetUpdatingPauseTimePercent=5",
+        "-XX:SurvivorRatio=32",
+        "-XX:+PerfDisableSharedMem",
+        "-XX:MaxTenuringThreshold=1",
+        "-XX:+ParallelRefProcEnabled",
+        "-XX:+UseStringDeduplication",
+        "-XX:+AlwaysPreTouch"
+      ],
+      "g1HeapRegionSizeWhenXmxAboveMb": 4096,
+      "g1HeapRegionSizeLarge": "16M"
+    }
+  }
+}

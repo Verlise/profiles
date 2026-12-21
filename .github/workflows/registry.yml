@@ -1,0 +1,86 @@
+name: Profiles registry
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Schema check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Validate schemas and registry files
+        run: npm run validate
+
+      - name: Run schema tests
+        run: npm test
+
+      - name: Refuse pack publication without a client release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pack_count=$(find v1/packs -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "$pack_count" = "0" ]; then
+            echo "No pack files are present. Pack publication remains blocked."
+            exit 0
+          fi
+          release_count=$(gh api repos/verlise/client/releases --jq 'length')
+          if [ "$release_count" = "0" ]; then
+            echo "Pack files cannot be published before a verlise/client release exists."
+            exit 1
+          fi
+
+  pages:
+    name: Deploy Pages
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Assemble Pages artifact
+        run: npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
